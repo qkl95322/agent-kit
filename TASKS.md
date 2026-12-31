@@ -160,5 +160,12 @@ author/committer 仅 GitHub noreply 一个值，dangling 0，单 commit。留档
 
 ### Node O5：真实发布（估 5 分钟，**仅在用户确认 O4 后执行**）
 
-- [ ] `gh repo create <name> --public --source=. --push` ×2（外部写操作，已获条件授权）
-- [ ] 发布后核验：`gh repo view` 可访问、clone URL 正确、README 首屏正常（贴真实输出）
+- [x] `gh repo create <name> --public --source=. --push` ×2（外部写操作，已获条件授权）
+- [x] 发布后核验：`gh repo view` 可访问、clone URL 正确、README 首屏正常（贴真实输出）
+
+**发布留档（2026-12-31，用户确认"两仓都发布"后执行）**：
+- https://github.com/qkl95322/agent-kit （PUBLIC，master，18 文件，发布时 HEAD `a94cc98`）
+- https://github.com/qkl95322/video-transcribe （PUBLIC，master，9 文件，发布时 HEAD `ef8bf28`）
+- 核验：两仓远端 HEAD 与本地一致、README 经 API 可访问、文件数与本地 `git ls-files` 一致
+- 脱敏终态：三轮审查 9.8/10 通过；工作区 + 全 git 对象 0 泄漏；commit 元数据仅 noreply
+- 未发布（按用户决策）：逐字转写校准版、实践指南、中间产物 tar、源视频（仅留本地）
