@@ -1,0 +1,23 @@
+# 《工程执行守则》Python 硬强制层 — 复制到项目根目录即生效（ruff 自动发现 ruff.toml）
+line-length = 100
+target-version = "py312"
+
+[lint]
+select = [
+  "E",    # pycodestyle：E722 裸 except = 静默吞错（守则 13）
+  "F",    # pyflakes：死代码/未用变量（守则 15 最小改动、22 交付自查）
+  "W",    # 警告类（W605 无效转义等）
+  "S",    # 安全：S105/S106 硬编码密码（守则 2/10）、S110/S112 try-except 吞错（守则 13）、S307 eval
+  "B",    # bugbear：常见 bug 模式
+  "PGH",  # PGH003 禁 blanket noqa —— 防止用 noqa 把红灯改绿（守则 1）
+]
+ignore = [
+  "S603",  # subprocess 列表调用误报过多
+  "S607",  # 部分可执行路径误报
+  "S311",  # 非加密用途的随机数（常规用法）
+]
+
+[lint.per-file-ignores]
+"tests/**" = ["S101"]   # 测试允许 assert
+"test_*.py" = ["S101"]
+"**/test_*.py" = ["S101"]

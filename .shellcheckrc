@@ -1,0 +1,7 @@
+# 《工程执行守则》Shell 硬强制层 — 复制到项目根目录即生效（shellcheck 自动发现 .shellcheckrc）
+shell=bash
+external-sources=true
+# 其余强制项由 scripts/verify.sh 检查：
+#   - 每个 .sh 必须有 set -euo pipefail（守则 13）
+#   - 禁止 || true 静默吞错（守则 13，豁免: 行尾 # swallow-ok）
+#   - 禁止 eval（守则 3/12）
